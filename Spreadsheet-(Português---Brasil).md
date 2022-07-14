@@ -55,7 +55,10 @@ Ao adicionar uma folha de planilha, o Builder irá mudar para que todas as chama
 
 ## Adição de Valores Básicos
 
-Dentro da folha de planilha, você pode adicionar um valor em qualquer célula, para isso utilize o método "AddValue"
+Dentro da folha de planilha, você pode adicionar um valor em qualquer célula, para isso utilize o método "AddValue".
+Você pode indicar a célula que irá receber o valor, pela referência ou posição da linha e coluna, mas caso oculte a referência da célula, o valor será adicionado na célula "A1".
+
+Caso seja adicionado dois valores na mesma célula, o último valor adicionado irá sobrepor o valor antigo.
 
 Exemplo o valor adicionando o texto "My Text" na célula B2 pelo código da célula:
 
@@ -94,7 +97,29 @@ Outros tipos ainda não são suportados, indique [aqui](https://github.com/black
 Não há suporte para criação de fórmulas, indique [aqui](https://github.com/blackdigital-br/BlackReport/issues) se há interesse nisso.
 
 ## Preenchimento Matrizes Bidimensionais
-.
+
+Dentro da folha de planilha, você pode preencher múltiplos dados de uma só vez usando o método "Fill"
+
+No método Fill você pode passar uma matriz bidimensional de object, mas apenas os tipos listados em [Tipos Suportados](#tipos-suportados) irão aparecer.
+
+Você pode indicar a célula que iniciará em receber os valores, pela referência ou posição da linha e coluna, mas caso oculte a referência da célula, os valores iniciarão pela célula "A1".
+
+A primeira matriz, será escrita em cada nova linha e a segunda matriz, será escrito em cada nova coluna.
+
+Exemplo de preenchimento de valores de matrizes bidimensional iniciando na célula B2:
+
+```csharp
+    var list = new List<List<object>>();
+
+    list.Add(new List<object>() { "Line 1", 10, DateTime.Today, TimeSpan.FromHours(3) });
+    list.Add(new List<object>() { "Line 2", -10, DateTime.Now, TimeSpan.FromMinutes(12) });
+    list.Add(new List<object>() { "Line 3", 10.6m, DateTime.UtcNow, TimeSpan.FromMinutes(45).Add(TimeSpan.FromSeconds(31)) });
+
+    ReportGenerator.Spreadsheet()
+                   .AddSheet("Sheet 1")
+                   .Fill(list, "B2")
+```
+
 
 ## Preenchimento Lista de Objetos
 .
