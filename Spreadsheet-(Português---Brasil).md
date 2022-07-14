@@ -34,13 +34,60 @@ Na geração do arquivo de relatório, indicará o nome da empresa.
 Outros atributos, como autor, não são suportados, indique [aqui](https://github.com/blackdigital-br/BlackReport/issues) se há interesse de outros atributos serem adicionados na geração do arquivo.
 
 ## Criação de Folha de Planilha
-.
 
-## Criação de Tabelas
-.
+Você pode criar diversas folhas de planilha no mesmo relatório, para criar uma folha de planilha, utilize o método "AddSheet", passando o nome da planilha:
 
-## Adição de Valores básicos
-.
+```csharp
+    ReportGenerator.Spreadsheet()
+                   .AddSheet("Sheet 1")
+```
+
+Ao adicionar uma folha de planilha, o Builder irá mudar para que todas as chamadas a seguir sejam criadas dentro dessa folha de planilha, mas você pode voltar o Builder para a planilha quando desejar chamando o método "Spreadsheet":
+
+```csharp
+    ReportGenerator.Spreadsheet()
+                   .AddSheet("Sheet 1")
+                   .Spreadsheet()
+                   .AddSheet("Sheet 2")
+                   .Spreadsheet()
+                   .AddSheet("Sheet 3")
+```
+
+## Adição de Valores Básicos
+
+Dentro da folha de planilha, você pode adicionar um valor em qualquer célula, para isso utilize o método "AddValue"
+
+Exemplo o valor adicionando o texto "My Text" na célula B2 pelo código da célula:
+
+```csharp
+    ReportGenerator.Spreadsheet()
+                   .AddSheet("Sheet 1")
+                   .AddValue("My Text", "B2")
+```
+
+Exemplo o valor adicionando o data e hora local na célula D3 via número da linha / coluna:
+```csharp
+    ReportGenerator.Spreadsheet()
+                   .AddSheet("Sheet 1")
+                   .AddValue(DateTime.Now, 4, 3)
+```
+
+### Tipos Suportados
+
+| C# Type | Excel Type |
+| --------------- | --------------- |
+| string | String |
+| short | Number |
+| int | Number |
+| long | Number |
+| float | Number |
+| double | Number |
+| decimal | Number |
+| DateTime | Date |
+| DateTimeOffset | Date |
+| TimeSpan | Number |
+
+Outros tipos ainda não são suportados, indique [aqui](https://github.com/blackdigital-br/BlackReport/issues) se há interesse de outros tipos.
 
 ## Adição de Fórmulas
 
@@ -52,6 +99,10 @@ Não há suporte para criação de fórmulas, indique [aqui](https://github.com/
 ## Preenchimento Lista de Objetos
 .
 
+## Criação de Tabelas
+
+Dentro de uma folha de planilha, você pode adicionar tabelas de dados..
+
 ## Globalização
 .
 
@@ -59,7 +110,7 @@ Não há suporte para criação de fórmulas, indique [aqui](https://github.com/
 
 Não há suporte para formatação dos campos, indique [aqui](https://github.com/blackdigital-br/BlackReport/issues) se há interesse nisso.
 
-## Adição de estilos
+## Adição de Estilos
 
 Não há suporte para personalização de estilos, indique [aqui](https://github.com/blackdigital-br/BlackReport/issues) se há interesse nisso.
 
