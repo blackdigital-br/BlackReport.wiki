@@ -301,11 +301,72 @@ Atualmente você pode gerar relatório de três formas diferente, salvando em ar
 ```
 
 ## Técnicas Avançadas
-.
 
+Usando o desenvolvimento [Fluent Interface](https://en.wikipedia.org/wiki/Fluent_interface) é possível criar alguns cenários avançados, vamos explorar um caso de uso.
 
+### Builders
 
+A forma simples e recomendada para estender a API no sue código é utilizando [métodos de extensão](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/extension-methods), a seguir seguem as classes que pode utilizar para estender e facilitar o desenvolvimento de relatórios dentro do seu próprio projeto, todos no namespace: BlackDigital.Report.Spreadsheet
 
+| Classe | Descrição |
+| --------------- | --------------- |
+| SpreadsheetBuilder | Builder no nível do arquivo da planilha |
+| SheetBuilder | Builder no nível de folha de planilha |
+| TableBuilder | Builder no nível de tabelas |
 
+### Padronização de Folhas de Planilhas
 
+Você pode criar um padrão de exportação dentro do seu projeto, nesse cenário, esse template consiste em ter no topo da planilha o nome da empresa, data e hora de geração nome da tabela, depois a tabela com os dados.
+
+Criando o método de extensão para esse cenário:
+
+```csharp
+    public static class ReportExtension
+    {
+        public static SpreadsheetBuilder MyReport<TModel>(this SpreadsheetBuilder builder, string name, IEnumerable<TModel> list)
+        {
+            return builder.SetCompany("My Company")
+                          .AddSheet(name)
+                          .AddValue("My Company")
+                          .AddValue("Date: ", "A2")
+                          .AddValue(DateTime.Now, "B2")
+                          .AddValue(name, "A3")
+                          .AddTable("report", "A5")
+                          .FillObject(list)
+                          .Spreadsheet();
+        }
+    }
+```
+
+E para chamar esse método no meio do seu código:
+
+```csharp
+    ReportGenerator.Spreadsheet()
+               .MyReport("My report", list)
+```
+
+### Padronização de Builder
+
+Outro cenário possível é a geração de relatório em uma pasta temporária para download
+
+```csharp
+        public static async Task<string> BuilderReportAsync(this SpreadsheetBuilder builder)
+        {
+            string filename = Guid.NewGuid().ToString();
+            filename = filename.Replace("-", "");
+            filename = $"{filename}.xlsx";
+
+            await builder.BuildAsync($"/var/www/downloads/reports/{filename}");
+
+            return filename;
+        }
+```
+
+Exemplo de uso:
+
+```csharp
+string filename = await ReportGenerator.Spreadsheet()
+                                       .MyReport("My report", list)
+                                       .BuilderReportAsync();
+```
 
