@@ -122,7 +122,43 @@ Exemplo de preenchimento de valores de matrizes bidimensional iniciando na célu
 
 
 ## Preenchimento Lista de Objetos
-.
+
+Dentro da folha de planilha, você pode preencher com uma lista de objetos de uma só vez usando o método "FillObject"
+
+No método FillObject você passa uma lista de um objeto, onde cada objeto será uma linha e cada propriedade será uma coluna, mas apenas os tipos de propriedades listados em [Tipos Suportados](#tipos-suportados) irão aparecer.
+
+Você pode indicar a célula que iniciará em receber os valores da lista, pela referência ou posição da linha e coluna, mas caso oculte a referência da célula, os valores iniciarão pela célula "A1".
+
+No FillObject você pode indicar se um cabeçalho será ou não gerado automaticamente, passando o parâmetro 'generateHeader' com valor true ou false. Caso verdadeiro, o nome da propriedade do objeto será o nome mostrado no cabeçalho. Ainda não há suporte ao atributo "Display" para obter o nome do cabeçalho, indique [aqui](https://github.com/blackdigital-br/BlackReport/issues) se há interesse nisso. E veja em [Globalização](#globalizacao) como fazer traduções automáticas dos cabeçalhos de acordo com um idioma.
+
+Exemplo de preenchimento de lista de objetos iniciando na célula B2:
+
+```csharp
+    public class TestModel
+    {
+        public TestModel(string name, double number, DateTime objDate, TimeSpan time)
+        {
+            Name = name;
+            Number = number;
+            ObjDate = objDate;
+            Time = time;            
+        }
+
+        public string Name { get; set; }
+        public double Number { get; set; }
+        public DateTime ObjDate { get; set; }
+        public TimeSpan Time { get; set; }
+    }
+
+    List<TestModel> list = new();
+    list.Add(new("Line 1", 10, DateTime.Today, TimeSpan.FromHours(3)));
+    list.Add(new("Line 2", -10, DateTime.Now, TimeSpan.FromMinutes(12)));
+    list.Add(new("Line 3", 10.6d, DateTime.UtcNow, TimeSpan.FromMinutes(45).Add(TimeSpan.FromSeconds(31))));
+
+    ReportGenerator.Spreadsheet()
+                   .AddSheet("Sheet 1")
+                   .FillObject(list, 2, 2)
+```
 
 ## Criação de Tabelas
 
