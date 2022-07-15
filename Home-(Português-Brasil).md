@@ -1,4 +1,4 @@
-## Others Languages:
+## Outros Idiomas:
 
 * [Inglês](https://github.com/blackdigital-br/BlackReport/wiki)
 
