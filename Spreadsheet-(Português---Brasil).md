@@ -182,7 +182,52 @@ Ao adicionar uma tabela, o Builder irá mudar para que todas as chamadas a segui
 
 ### Preenchendo Tabela com Matrizes Bidimensionais
 
+Dentro da tabela, você pode preencher ela usando o método "Fill", passando uma matriz bidimensionais, seu uso é semelhante que ocorre diretamente na [Folha da Planilha](#preenchimento-matrizes-bidimensionais), porém, não é necessário passar a referência da célula, uma vez que a tabela já tem essa posição:
+
+```csharp
+    var list = new List<List<object>>();
+
+    list.Add(new List<object>() { "Line 1", 10, DateTime.Today, TimeSpan.FromHours(3) });
+    list.Add(new List<object>() { "Line 2", -10, DateTime.Now, TimeSpan.FromMinutes(12) });
+    list.Add(new List<object>() { "Line 3", 10.6m, DateTime.UtcNow, TimeSpan.FromMinutes(45).Add(TimeSpan.FromSeconds(31)) });
+
+    ReportGenerator.Spreadsheet()
+                   .AddSheet("Sheet 1")
+                   .AddTable("My Table")
+                   .Fill(list)
+```
+
 ### Preenchendo Lista de Objetos
+
+Dentro da tabela, você pode preencher ela com uma lista de objetos usando o método "FillObject", seu uso é semelhante que ocorre diretamente na [Folha da Planilha](#preenchimento-lista-de-objetos), porém, não é necessário passar a referência da célula, uma vez que a tabela já tem essa posição:
+
+```csharp
+    public class TestModel
+    {
+        public TestModel(string name, double number, DateTime objDate, TimeSpan time)
+        {
+            Name = name;
+            Number = number;
+            ObjDate = objDate;
+            Time = time;            
+        }
+
+        public string Name { get; set; }
+        public double Number { get; set; }
+        public DateTime ObjDate { get; set; }
+        public TimeSpan Time { get; set; }
+    }
+
+    List<TestModel> list = new();
+    list.Add(new("Line 1", 10, DateTime.Today, TimeSpan.FromHours(3)));
+    list.Add(new("Line 2", -10, DateTime.Now, TimeSpan.FromMinutes(12)));
+    list.Add(new("Line 3", 10.6d, DateTime.UtcNow, TimeSpan.FromMinutes(45).Add(TimeSpan.FromSeconds(31))));
+
+    ReportGenerator.Spreadsheet()
+                   .AddSheet("Sheet 1")
+                   .AddTable("My Table")
+                   .FillObject(list)
+```
 
 ### Personalizando Cabeçalhos
 
