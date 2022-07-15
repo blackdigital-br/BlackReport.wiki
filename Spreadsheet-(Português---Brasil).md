@@ -35,14 +35,14 @@ Outros atributos, como autor, não são suportados, indique [aqui](https://githu
 
 ## Criação de Folha de Planilha
 
-Você pode criar diversas folhas de planilha no mesmo relatório, para criar uma folha de planilha, utilize o método "AddSheet", passando o nome da planilha:
+Para criar diversas folhas de planilha no mesmo relatório, utilize o método "AddSheet", passando o nome da planilha:
 
 ```csharp
     ReportGenerator.Spreadsheet()
                    .AddSheet("Sheet 1")
 ```
 
-Ao adicionar uma folha de planilha, o Builder irá mudar para que todas as chamadas a seguir sejam criadas dentro dessa folha de planilha, mas você pode voltar o Builder para a planilha quando desejar chamando o método "Spreadsheet":
+Ao adicionar uma folha de planilha, o Builder irá mudar para que todas as chamadas a seguir sejam criadas dentro dessa folha de planilha, mas é possíve voltar o Builder para a planilha quando desejar chamando o método "Spreadsheet":
 
 ```csharp
     ReportGenerator.Spreadsheet()
@@ -55,8 +55,8 @@ Ao adicionar uma folha de planilha, o Builder irá mudar para que todas as chama
 
 ## Adição de Valores Básicos
 
-Dentro da folha de planilha, você pode adicionar um valor em qualquer célula, para isso utilize o método "AddValue".
-Você pode indicar a célula que irá receber o valor, pela referência ou posição da linha e coluna, mas caso oculte a referência da célula, o valor será adicionado na célula "A1".
+Dentro da folha de planilha, pode adicionar um valor em qualquer célula, para isso utilize o método "AddValue".
+Pode indicar a célula que irá receber o valor, pela referência ou posição da linha e coluna, mas caso oculte a referência da célula, o valor será adicionado na célula "A1".
 
 Caso seja adicionado dois valores na mesma célula, o último valor adicionado irá sobrepor o valor antigo.
 
@@ -100,9 +100,9 @@ Não há suporte para criação de fórmulas, indique [aqui](https://github.com/
 
 Dentro da folha de planilha, você pode preencher múltiplos dados de uma só vez usando o método "Fill"
 
-No método Fill você pode passar uma matriz bidimensional de object, mas apenas os tipos listados em [Tipos Suportados](#tipos-suportados) irão aparecer.
+No método Fill pode passar uma matriz bidimensional de object, mas apenas os tipos listados em [Tipos Suportados](#tipos-suportados) irão aparecer.
 
-Você pode indicar a célula que iniciará em receber os valores, pela referência ou posição da linha e coluna, mas caso oculte a referência da célula, os valores iniciarão pela célula "A1".
+É possível indicar a célula que iniciará em receber os valores, pela referência ou posição da linha e coluna, mas caso oculte a referência da célula, os valores iniciarão pela célula "A1".
 
 A primeira matriz, será escrita em cada nova linha e a segunda matriz, será escrito em cada nova coluna.
 
@@ -123,13 +123,13 @@ Exemplo de preenchimento de valores de matrizes bidimensional iniciando na célu
 
 ## Preenchimento Lista de Objetos
 
-Dentro da folha de planilha, você pode preencher com uma lista de objetos de uma só vez usando o método "FillObject"
+Dentro da folha de planilha, pode preencher com uma lista de objetos de uma só vez usando o método "FillObject"
 
-No método FillObject você passa uma lista de um objeto, onde cada objeto será uma linha e cada propriedade será uma coluna, mas apenas os tipos de propriedades listados em [Tipos Suportados](#tipos-suportados) irão aparecer.
+No método FillObject passa uma lista de um objeto, onde cada objeto será uma linha e cada propriedade será uma coluna, mas apenas os tipos de propriedades listados em [Tipos Suportados](#tipos-suportados) irão aparecer.
 
-Você pode indicar a célula que iniciará em receber os valores da lista, pela referência ou posição da linha e coluna, mas caso oculte a referência da célula, os valores iniciarão pela célula "A1".
+É possível indicar a célula que iniciará em receber os valores da lista, pela referência ou posição da linha e coluna, mas caso oculte a referência da célula, os valores iniciarão pela célula "A1".
 
-No FillObject você pode indicar se um cabeçalho será ou não gerado automaticamente, passando o parâmetro 'generateHeader' com valor true ou false. Caso verdadeiro, o nome da propriedade do objeto será o nome mostrado no cabeçalho. Ainda não há suporte ao atributo "Display" para obter o nome do cabeçalho, indique [aqui](https://github.com/blackdigital-br/BlackReport/issues) se há interesse nisso. E veja em [Globalização](#globalizacao) como fazer traduções automáticas dos cabeçalhos de acordo com um idioma.
+No FillObject pode indicar se um cabeçalho será ou não gerado automaticamente, passando o parâmetro 'generateHeader' com valor true ou false. Caso verdadeiro, o nome da propriedade do objeto será o nome mostrado no cabeçalho. Ainda não há suporte ao atributo "Display" para obter o nome do cabeçalho, indique [aqui](https://github.com/blackdigital-br/BlackReport/issues) se há interesse nisso. E veja em [Globalização](#globalizacao) como fazer traduções automáticas dos cabeçalhos de acordo com um idioma.
 
 Exemplo de preenchimento de lista de objetos iniciando na célula B2:
 
@@ -162,7 +162,7 @@ Exemplo de preenchimento de lista de objetos iniciando na célula B2:
 
 ## Criação de Tabelas
 
-Dentro de uma folha de planilha, você pode adicionar tabelas, utilize o método "AddTable", passando o nome da tabela e a referência da célula que iniciará a tabela, passando o valor da referência em string ou posição da linha e coluna, mas caso oculte a referência da célula, a tabela iniciará pela célula "A1".
+Dentro de uma folha de planilha, é possível adicionar tabelas, utilize o método "AddTable", passando o nome da tabela e a referência da célula que iniciará a tabela, passando o valor da referência em string ou posição da linha e coluna, mas caso oculte a referência da célula, a tabela iniciará pela célula "A1".
 
 ```csharp
     ReportGenerator.Spreadsheet()
@@ -182,7 +182,7 @@ Ao adicionar uma tabela, o Builder irá mudar para que todas as chamadas a segui
 
 ### Preenchendo Tabela com Matrizes Bidimensionais
 
-Dentro da tabela, você pode preencher ela usando o método "Fill", passando uma matriz bidimensionais, seu uso é semelhante que ocorre diretamente na [Folha da Planilha](#preenchimento-matrizes-bidimensionais), porém, não é necessário passar a referência da célula, uma vez que a tabela já tem essa posição:
+Dentro da tabela, é possível preencher ela usando o método "Fill", passando uma matriz bidimensionais, seu uso é semelhante que ocorre diretamente na [Folha da Planilha](#preenchimento-matrizes-bidimensionais), porém, não é necessário passar a referência da célula, uma vez que a tabela já tem essa posição:
 
 ```csharp
     var list = new List<List<object>>();
@@ -199,7 +199,7 @@ Dentro da tabela, você pode preencher ela usando o método "Fill", passando uma
 
 ### Preenchendo Lista de Objetos
 
-Dentro da tabela, você pode preencher ela com uma lista de objetos usando o método "FillObject", seu uso é semelhante que ocorre diretamente na [Folha da Planilha](#preenchimento-lista-de-objetos), porém, não é necessário passar a referência da célula, uma vez que a tabela já tem essa posição:
+Dentro da tabela, é possível preencher ela com uma lista de objetos usando o método "FillObject", seu uso é semelhante que ocorre diretamente na [Folha da Planilha](#preenchimento-lista-de-objetos), porém, não é necessário passar a referência da célula, uma vez que a tabela já tem essa posição:
 
 ```csharp
     public class TestModel
@@ -251,7 +251,7 @@ Dentro da tabela, você pode preencher ela com uma lista de objetos usando o mé
 
 ## Globalização
 
-Alguns dados gerados, podem ser diferente para cada país, atualmente apenas a geração de cabeçalhos de lista de objetos utiliza a globalização. Para isso você deve adicionar dois parâmetros, deve passar o ResourceManager com as strings para tradução e a CultureInfo atual que deseja. Para isso, no builder da Planilha passe os atributos necessários:
+Alguns dados gerados, podem ser diferente para cada país, atualmente apenas a geração de cabeçalhos de lista de objetos utiliza a globalização. É necessário passar dois parâmetros, ResourceManager com as strings para tradução e a CultureInfo atual que deseja utilizar. No builder da Planilha passe os atributos necessários:
 
 ```csharp
     ReportGenerator.Spreadsheet()
@@ -259,7 +259,7 @@ Alguns dados gerados, podem ser diferente para cada país, atualmente apenas a g
                    .SetCultureInfo(new CultureInfo("pt"))
 ```
 
-Caso haja mais itens que precize passar pelo processo de globalização, nos informe [aqui](https://github.com/blackdigital-br/BlackReport/issues).
+Caso haja mais itens que precise passar pelo processo de globalização, nos informe [aqui](https://github.com/blackdigital-br/BlackReport/issues).
 
 ## Formatação de Campos
 
@@ -269,10 +269,9 @@ Não há suporte para formatação dos campos, indique [aqui](https://github.com
 
 Não há suporte para personalização de estilos, indique [aqui](https://github.com/blackdigital-br/BlackReport/issues) se há interesse nisso.
 
-
 ## Geração do Relatório
 
-Atualmente você pode gerar relatório de três formas diferente, salvando em arquivo, array de bytes e Stream.
+Atualmente é possível gerar relatório de três formas diferente, salvando em arquivo, array de bytes e Stream.
 
 ### Salvando em Arquivos
 
@@ -306,7 +305,7 @@ Usando o desenvolvimento [Fluent Interface](https://en.wikipedia.org/wiki/Fluent
 
 ### Builders
 
-A forma simples e recomendada para estender a API no sue código é utilizando [métodos de extensão](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/extension-methods), a seguir seguem as classes que pode utilizar para estender e facilitar o desenvolvimento de relatórios dentro do seu próprio projeto, todos no namespace: BlackDigital.Report.Spreadsheet
+A forma simples e recomendada para estender a API no seu código é utilizando [métodos de extensão](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/extension-methods), a seguir seguem as classes que pode utilizar para estender e facilitar o desenvolvimento de relatórios dentro do seu próprio projeto, todos no namespace: BlackDigital.Report.Spreadsheet
 
 | Classe | Descrição |
 | --------------- | --------------- |
@@ -316,14 +315,16 @@ A forma simples e recomendada para estender a API no sue código é utilizando [
 
 ### Padronização de Folhas de Planilhas
 
-Você pode criar um padrão de exportação dentro do seu projeto, nesse cenário, esse template consiste em ter no topo da planilha o nome da empresa, data e hora de geração nome da tabela, depois a tabela com os dados.
+Para criar um padrão de exportação dentro do seu projeto, nesse cenário, esse template consiste em ter no topo da planilha o nome da empresa, data e hora de geração nome da tabela, depois a tabela com os dados.
 
 Criando o método de extensão para esse cenário:
 
 ```csharp
     public static class ReportExtension
     {
-        public static SpreadsheetBuilder MyReport<TModel>(this SpreadsheetBuilder builder, string name, IEnumerable<TModel> list)
+        public static SpreadsheetBuilder MyReport<TModel>(this SpreadsheetBuilder builder, 
+                                                          string name, 
+                                                          IEnumerable<TModel> list)
         {
             return builder.SetCompany("My Company")
                           .AddSheet(name)
