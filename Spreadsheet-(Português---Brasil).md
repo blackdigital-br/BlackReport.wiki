@@ -162,7 +162,29 @@ Exemplo de preenchimento de lista de objetos iniciando na célula B2:
 
 ## Criação de Tabelas
 
-Dentro de uma folha de planilha, você pode adicionar tabelas de dados..
+Dentro de uma folha de planilha, você pode adicionar tabelas, utilize o método "AddTable", passando o nome da tabela e a referência da célula que iniciará a tabela, passando o valor da referência em string ou posição da linha e coluna, mas caso oculte a referência da célula, a tabela iniciará pela célula "A1".
+
+```csharp
+    ReportGenerator.Spreadsheet()
+                   .AddSheet("Sheet 1")
+                   .AddTable("My Table", "B2")
+```
+
+Ao adicionar uma tabela, o Builder irá mudar para que todas as chamadas a seguir sejam criadas dentro dessa tabela, mas você pode voltar o Builder para a folha de planilha quando desejar chamando o método "Sheet" ou voltar diretamente para a planilha usando o método "Spreadsheet":
+
+```csharp
+    ReportGenerator.Spreadsheet()
+                   .AddSheet("Sheet 1")
+                   .AddTable("My Table")
+                   .Sheet()
+                   .AddTable("My Table 2", "Z2")
+```
+
+### Preenchendo Tabela com Matrizes Bidimensionais
+
+### Preenchendo Lista de Objetos
+
+### Personalizando Cabeçalhos
 
 ## Globalização
 .
