@@ -1,5 +1,3 @@
-# Home
-
 ## Others Languages:
 
 * Português (Brasil)
