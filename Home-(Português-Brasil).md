@@ -1,7 +1,3 @@
-## Outros Idiomas:
-
-* [Inglês](https://github.com/blackdigital-br/BlackReport/wiki)
-
 ## Exemplo Simples
 
 ```csharp
