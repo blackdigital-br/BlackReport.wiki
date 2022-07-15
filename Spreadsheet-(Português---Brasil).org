@@ -231,8 +231,35 @@ Dentro da tabela, você pode preencher ela com uma lista de objetos usando o mé
 
 ### Personalizando Cabeçalhos
 
+É possível adicionar cabeçalhos da tabela, quando é preenchido com matriz bidimensionais ou ignorando a geração de cabeçalho de preenchimento com lista de objetos, usando o método "AddHeader" e passando uma lista de strings
+
+```csharp
+    List<string> headers = new()
+    {
+        "Column 1",
+        "Column 2",
+        "Column 3",
+        "Column 4"
+    };
+
+    ReportGenerator.Spreadsheet()
+                   .AddSheet("Sheet 1")
+                   .AddTable("My Table")
+                   .Fill(list)
+                   .AddHeader(headers )
+```
+
 ## Globalização
-.
+
+Alguns dados gerados, podem ser diferente para cada país, atualmente apenas a geração de cabeçalhos de lista de objetos utiliza a globalização. Para isso você deve adicionar dois parâmetros, deve passar o ResourceManager com as strings para tradução e a CultureInfo atual que deseja. Para isso, no builder da Planilha passe os atributos necessários:
+
+```csharp
+    ReportGenerator.Spreadsheet()
+                   .SetResourceManager(Texts.ResourceManager)
+                   .SetCultureInfo(new CultureInfo("pt"))
+```
+
+Caso haja mais itens que precize passar pelo processo de globalização, nos informe [aqui](https://github.com/blackdigital-br/BlackReport/issues).
 
 ## Formatação de Campos
 
@@ -245,7 +272,33 @@ Não há suporte para personalização de estilos, indique [aqui](https://github
 
 ## Geração do Relatório
 
-.
+Atualmente você pode gerar relatório de três formas diferente, salvando em arquivo, array de bytes e Stream.
+
+### Salvando em Arquivos
+
+```csharp
+    ReportGenerator.Spreadsheet()
+                   ...
+                   .BuildAsync(@"test.xlsx");
+    
+```
+
+### Salvando em Stream
+
+```csharp
+    MemoryStream ms = new();
+    ReportGenerator.Spreadsheet()
+                   ...
+                   .BuildAsync(ms);
+```
+
+### Array de Bytes
+
+```csharp
+    byte[] buffer = await ReportGenerator.Spreadsheet()
+                            ...
+                            .BuildAsync();
+```
 
 ## Técnicas Avançadas
 .
