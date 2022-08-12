@@ -77,18 +77,22 @@ Exemplo o valor adicionando o data e hora local na célula D3 via número da lin
 
 ### Tipos Suportados
 
-| C# Type | Excel Type |
-| --------------- | --------------- |
-| string | String |
-| short | Number |
-| int | Number |
-| long | Number |
-| float | Number |
-| double | Number |
-| decimal | Number |
-| DateTime | Date |
-| DateTimeOffset | Date |
-| TimeSpan | Number |
+| C# Type | Excel Type | Format |
+| --------------- | --------------- | --------------- |
+| string | String ||
+| short | Number ||
+| int | Number ||
+| long | Number ||
+| float | Number ||
+| double | Number ||
+| decimal | Number ||
+| DateTime | Date | dd/MM/yyyy HH:mm:ss |
+| DateTimeOffset | Date |  dd/MM/yyyy HH:mm:ss |
+| TimeSpan | Number | HH:mm:ss |
+| DateOnly* | Date | dd/MM/yyyy |
+| TimeOnly* | Number | HH:mm:ss |
+
+*Apenas no .NET 6 pra cima
 
 Outros tipos ainda não são suportados, indique [aqui](https://github.com/blackdigital-br/BlackReport/issues) se há interesse de outros tipos.
 
